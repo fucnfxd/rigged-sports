@@ -1,0 +1,1 @@
+export D=$1.d; rm -rf $D; timeout 110 node r.js still $4; ls $D/*.jpg | sed "s/.*/file '&'/" > $1.l; ffmpeg -y -loglevel error -f concat -safe 0 -i $1.l -vf "scale=${5:-360}:-1,tile=$2x$3" -frames:v 1 $1.jpg
